@@ -1,16 +1,11 @@
-# Modelo de Dominio
-
 ```mermaid
 classDiagram
   class Alumno {
     +id : int
     +nombre : string
     +email : string
-  }
-  class Nutricionista {
-    +id : int
-    +nombre : string
-    +email : string
+    +contraseña : string
+    +intolerancias : string
   }
   class Alimento {
     +id : int
@@ -37,6 +32,7 @@ classDiagram
     +descripcion : string
     +instrucciones : string
     +fechaCreacion : date
+    +esPublica : boolean
   }
   class Comentario {
     +id : int
@@ -48,12 +44,9 @@ classDiagram
     +id : int
     +nombre : string
   }
-
   Alumno "1" --> "0..*" RegistroAlimentario : registra
   Alumno "1" --> "0..*" Receta : crea
   Alumno "1" --> "0..*" Comentario : publica
-  Nutricionista "1" --> "0..*" Alimento : gestiona
-  Nutricionista "1" --> "0..*" InformacionNutricional : valida
   RegistroAlimentario "0..*" --> "1..*" Alimento : contiene
   Receta "0..*" --> "1..*" Alimento : usa como ingrediente
   Comentario "0..*" --> "1" Receta : sobre
