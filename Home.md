@@ -32,7 +32,8 @@ classDiagram
     +descripcion : string
     +instrucciones : string
     +fechaCreacion : date
-    +esPublica : boolean
+    +intolerancias: string
+    +Publica : boolean
   }
   class Comentario {
     +id : int
